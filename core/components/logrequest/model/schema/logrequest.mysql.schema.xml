@@ -10,7 +10,6 @@
             <column key="value" length="" collation="A" null="false"/>
             <column key="loggedon" length="" collation="A" null="false"/>
         </index>
-
         <index alias="loggedon" name="loggedon" primary="false" unique="false" type="BTREE">
             <column key="loggedon" length="" collation="A" null="false"/>
         </index>

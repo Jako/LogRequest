@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Don't return the request parameters in the getlist processor of the log widget
 - Don't expose server paths in the manager page options
 
 ### Fixed

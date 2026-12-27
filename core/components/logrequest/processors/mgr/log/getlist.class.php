@@ -18,6 +18,8 @@ class LogrequestLogGetProcessor extends ObjectGetListProcessor
     public function prepareRow(xPDOObject $object)
     {
         $ta = $object->toArray();
+        // The request parameters can contain sensitive data and are not used in the manager
+        unset($ta['request']);
         $ta['loggedon'] = !empty($ta['loggedon']) ? date('Y-m-d H:i:s', $ta['loggedon']) : '';
         return $ta;
     }
