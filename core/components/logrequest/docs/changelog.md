@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Add the version to the asset URLs, so browsers don't use cached scripts after an upgrade
 - Fix a stored XSS vulnerability in the rank widget on MODX 2
 - Fix the paging of the rank widget
 - Fix double escaped values in the log widget on MODX 3
