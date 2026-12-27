@@ -40,7 +40,7 @@ class LogRequest
      * The version
      * @var string $version
      */
-    public $version = '1.1.3';
+    public $version = '1.2.0';
 
     /**
      * The class options

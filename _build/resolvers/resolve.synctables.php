@@ -189,7 +189,8 @@ switch ($options[xPDOTransport::PACKAGE_ACTION]) {
     case xPDOTransport::ACTION_INSTALL:
     case xPDOTransport::ACTION_UPGRADE:
         $tables = [
-            "LogRequestLog"
+            "LogRequestLog",
+            "LogRequestArchive"
         ];
 
         $modelPath = $modx->getOption('logrequest.core_path', null, $modx->getOption('core_path') . 'components/logrequest/') . 'model/';
@@ -202,6 +203,8 @@ switch ($options[xPDOTransport::PACKAGE_ACTION]) {
         $indexCount = 0;
         foreach ($tables as $table) {
             $modx->log(xPDO::LOG_LEVEL_INFO, 'Syncing table: ' . $table);
+            // Creates a new table, an existing table is not changed
+            $modx->getManager()->createObjectContainer($table);
             $columnCount += $updateTableColumns($modx, $table, $isMariaDB);
             $indexCount += $updateTableIndexes($modx, $table);
         }

@@ -25,6 +25,7 @@ if ($object->xpdo) {
             $manager = $modx->getManager();
 
             $manager->createObjectContainer('LogRequestLog');
+            $manager->createObjectContainer('LogRequestArchive');
 
             break;
     }

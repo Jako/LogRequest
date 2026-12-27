@@ -52,4 +52,45 @@ $xpdo_meta_map['LogRequestLog']= array (
       'default' => 0,
     ),
   ),
+  'indexes' => 
+  array (
+    'value_loggedon' => 
+    array (
+      'alias' => 'value_loggedon',
+      'primary' => false,
+      'unique' => false,
+      'type' => 'BTREE',
+      'columns' => 
+      array (
+        'value' => 
+        array (
+          'length' => '',
+          'collation' => 'A',
+          'null' => false,
+        ),
+        'loggedon' => 
+        array (
+          'length' => '',
+          'collation' => 'A',
+          'null' => false,
+        ),
+      ),
+    ),
+    'loggedon' => 
+    array (
+      'alias' => 'loggedon',
+      'primary' => false,
+      'unique' => false,
+      'type' => 'BTREE',
+      'columns' => 
+      array (
+        'loggedon' => 
+        array (
+          'length' => '',
+          'collation' => 'A',
+          'null' => false,
+        ),
+      ),
+    ),
+  ),
 );
