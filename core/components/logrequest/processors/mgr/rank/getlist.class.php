@@ -6,6 +6,7 @@
  * @subpackage processors
  */
 
+use TreehillStudio\LogRequest\Archive;
 use TreehillStudio\LogRequest\Processors\ObjectGetListProcessor;
 
 class LogrequestRankGetProcessor extends ObjectGetListProcessor
@@ -17,38 +18,17 @@ class LogrequestRankGetProcessor extends ObjectGetListProcessor
 
     public function process()
     {
-        $c = $this->modx->newQuery($this->classKey);
-        $c->select($this->modx->getSelectColumns($this->classKey, $this->classKey, '', ['value']));
-        $c->select(['count' => 'COUNT(*)']);
-        $c->groupby($this->classKey . '.value');
-        $c->sortby($this->getProperty('sort', $this->defaultSortField), $this->getProperty('sort_dir', $this->defaultSortDirection));
-
-        if ($c->prepare()) {
-            $cq = new xPDOCriteria($this->modx, "SELECT COUNT(*) FROM ({$c->toSQL(false)}) cq", $c->bindings, $c->cacheFlag);
-            $total = ($cq->stmt && $cq->stmt->execute()) ? intval($cq->stmt->fetchColumn()) : 0;
-
-            $c->limit($this->getProperty('limit', 10), $this->getProperty('offset', 0));
-            if ($c->prepare()) {
-                $list = [];
-                if ($c->stmt->execute()) {
-                    while ($data = $c->stmt->fetch(PDO::FETCH_OBJ)) {
-                        $list[] = [
-                            'value' => $data->value,
-                            'count' => $data->count
-                        ];
-                    }
-                }
-                return $this->outputArray($list, $total);
-            }
+        $archive = new Archive($this->modx);
+        $rank = $archive->getRank(
+            $this->getProperty('start', 0),
+            $this->getProperty('limit', 10),
+            $this->getProperty('sort', $this->defaultSortField),
+            $this->getProperty('dir', $this->defaultSortDirection)
+        );
+        if ($rank === false) {
+            return $this->failure('Could not retrieve data');
         }
-        return $this->failure('Could not retrieve data');
-    }
-
-    public function prepareRow(xPDOObject $object)
-    {
-        $ta = $object->toArray();
-        $ta['value'] = htmlspecialchars($ta['value']);
-        return $ta;
+        return $this->outputArray($rank['list'], $rank['total']);
     }
 }
 

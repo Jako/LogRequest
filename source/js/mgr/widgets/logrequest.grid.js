@@ -8,8 +8,9 @@
  */
 LogRequest.grid.Logrequest = function (config) {
     config = config || {};
+    this.ident = 'delicart-orders-' + config.type + '-' + Ext.id();
     Ext.applyIf(config, {
-        id: 'logrequest-grid-' + config.type,
+        id: this.ident,
         url: config.connector_url,
         baseParams: {
             action: 'mgr/' + config.type + '/getlist'
@@ -20,11 +21,12 @@ LogRequest.grid.Logrequest = function (config) {
         columns: [{
             header: _('logrequest.widget.value'),
             dataIndex: 'value',
+            renderer: Ext.util.Format.htmlEncode,
             width: 250
         }, {
             header: _('logrequest.widget.date'),
             dataIndex: 'loggedon',
-            renderer: LogRequest.util.dateRenderer(MODx.config.manager_date_format + ' ' + MODx.config.manager_time_format),
+            renderer: LogRequest.util.dateRenderer(),
             width: 100
         }],
         paging: true,
@@ -64,7 +66,7 @@ Ext.extend(LogRequest.grid.Logrequest, MODx.grid.Grid, {
         var about = widget.select('.treehillstudio-widget-about');
         about.on('click', function () {
             var msg = '<span style="display: inline-block; text-align: center"><img src="' + LogRequest.config.assetsUrl + 'img/mgr/treehill-studio.png" srcset="' + LogRequest.config.assetsUrl + 'img/mgr/treehill-studio@2x.png 2x" alt="Treehill Studio"><br>' +
-                '&copy; 2016-2023 by <a href="https://treehillstudio.com" target="_blank">treehillstudio.com</a></span>';
+                '&copy; 2016-2026 by <a href="https://treehillstudio.com" target="_blank">treehillstudio.com</a></span>';
             Ext.Msg.show({
                 title: _('logrequest') + ' ' + LogRequest.config.version,
                 msg: msg,

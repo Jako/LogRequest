@@ -1,3 +1,6 @@
+@use "sass:color";
+@use "sass:meta";
+
 $treehillstudio-color: #cbd842;
 
 .modx-grid-small {
@@ -83,12 +86,12 @@ $treehillstudio-color: #cbd842;
 
 .treehillstudio_window {
   a {
-    color: darken($treehillstudio-color, 10);
+    color: color.adjust($treehillstudio-color, $lightness: -10%);
     text-decoration: none;
     &:hover {
-      color: darken($treehillstudio-color, 25);
+      color: color.adjust($treehillstudio-color, $lightness: -25%);
     }
   }
 }
 
-@import "modx3";
+@include meta.load-css("modx3");

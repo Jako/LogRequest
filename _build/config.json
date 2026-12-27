@@ -3,7 +3,7 @@
   "lowCaseName": "logrequest",
   "description": "Log request parameter values and display them in the Dashboard",
   "author": "Thomas Jakobi",
-  "version": "1.1.2",
+  "version": "1.2.0",
   "package": {
     "elements": {
       "widgets": [
@@ -35,10 +35,26 @@
     },
     "systemSettings": [
       {
+        "key": "archive_days",
+        "type": "numberfield",
+        "area": "system",
+        "value": "0"
+      },
+      {
+        "key": "archive_period",
+        "area": "system",
+        "value": "month"
+      },
+      {
         "key": "debug",
         "type": "combo-boolean",
         "area": "system",
         "value": "0"
+      },
+      {
+        "key": "request_keys",
+        "area": "site",
+        "value": ""
       },
       {
         "key": "trigger",
@@ -49,7 +65,8 @@
   },
   "database": {
     "tables": [
-      "LogRequestLog"
+      "LogRequestLog",
+      "LogRequestArchive"
     ]
   },
   "dependencies": [

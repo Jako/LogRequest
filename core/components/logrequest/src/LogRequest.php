@@ -2,7 +2,7 @@
 /**
  * LogRequest
  *
- * Copyright 2016-2023 by Thomas Jakobi <office@treehillstudio.com>
+ * Copyright 2016-2026 by Thomas Jakobi <office@treehillstudio.com>
  *
  * @package logrequest
  * @subpackage classfile
@@ -10,7 +10,6 @@
 
 namespace TreehillStudio\LogRequest;
 
-use modResource;
 use modX;
 use Term;
 
@@ -41,7 +40,7 @@ class LogRequest
      * The version
      * @var string $version
      */
-    public $version = '1.1.2';
+    public $version = '1.2.0';
 
     /**
      * The class options
@@ -58,7 +57,6 @@ class LogRequest
     public function __construct(modX &$modx, $options = [])
     {
         $this->modx =& $modx;
-        $this->namespace = $this->getOption('namespace', $options, $this->namespace);
 
         $corePath = $this->getOption('core_path', $options, $this->modx->getOption('core_path', null, MODX_CORE_PATH) . 'components/' . $this->namespace . '/');
         $assetsPath = $this->getOption('assets_path', $options, $this->modx->getOption('assets_path', null, MODX_ASSETS_PATH) . 'components/' . $this->namespace . '/');
@@ -87,17 +85,19 @@ class LogRequest
             'connectorUrl' => $assetsUrl . 'connector.php'
         ], $options);
 
+        $lexicon = $this->modx->getService('lexicon', 'modLexicon');
+        $lexicon->load($this->namespace . ':default');
+
+        $this->packageName = $this->modx->lexicon('logrequest');
+
+        $this->modx->addPackage($this->namespace, $this->getOption('modelPath'));
+
         // Add default options
         $this->options = array_merge($this->options, [
             'debug' => (bool)$this->getOption('debug', $options, false),
             'modxversion' => $modxversion['version'],
             'trigger' => $this->getOption('trigger', $options),
         ]);
-
-        $this->modx->addPackage($this->namespace, $this->getOption('modelPath'));
-
-        $lexicon = $this->modx->getService('lexicon', 'modLexicon');
-        $lexicon->load($this->namespace . ':default');
     }
 
     /**
@@ -122,5 +122,22 @@ class LogRequest
             }
         }
         return $option;
+    }
+
+    /**
+     * Get the options used by the manager scripts, so that no server paths are output in the manager
+     *
+     * @param array|null $options Options to filter instead of the class options
+     * @return array
+     */
+    public function getManagerOptions(?array $options = null): array
+    {
+        return array_intersect_key($options ?? $this->options, array_flip([
+            'assetsUrl',
+            'connectorUrl',
+            'debug',
+            'modxversion',
+            'version',
+        ]));
     }
 }

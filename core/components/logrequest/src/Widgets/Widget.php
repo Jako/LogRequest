@@ -75,19 +75,22 @@ abstract class Widget extends modDashboardWidgetInterface
         $cssUrl = $this->logrequest->getOption('cssUrl') . 'mgr/';
         $cssSourceUrl = $assetsUrl . '../../../source/css/mgr/';
 
+        // Browsers have to reload the assets after an upgrade
+        $version = '?v=v' . $this->logrequest->getOption('version');
+
         if ($this->logrequest->getOption('debug') && ($this->logrequest->getOption('assetsUrl') != MODX_ASSETS_URL . 'components/logrequest/')) {
-            $this->controller->addJavascript($jsSourceUrl . 'logrequest.js');
-            $this->controller->addJavascript($jsSourceUrl . 'helper/util.js');
-            $this->controller->addJavascript($jsSourceUrl . 'widgets/logrequest.grid.js');
-            $this->controller->addJavascript($jsSourceUrl . 'widgets/' . $type . '.grid.js');
-            $this->controller->addCss($cssSourceUrl . 'logrequest.css');
+            $this->controller->addJavascript($jsSourceUrl . 'logrequest.js' . $version);
+            $this->controller->addJavascript($jsSourceUrl . 'helper/util.js' . $version);
+            $this->controller->addJavascript($jsSourceUrl . 'widgets/logrequest.grid.js' . $version);
+            $this->controller->addJavascript($jsSourceUrl . 'widgets/' . $type . '.grid.js' . $version);
+            $this->controller->addCss($cssSourceUrl . 'logrequest.css' . $version);
         } else {
-            $this->controller->addJavascript($jsUrl . 'logrequest.min.js');
-            $this->controller->addCss($cssUrl . 'logrequest.min.css');
+            $this->controller->addJavascript($jsUrl . 'logrequest.min.js' . $version);
+            $this->controller->addCss($cssUrl . 'logrequest.min.css' . $version);
         }
         $this->modx->controller->addHtml('<script type="text/javascript">
         Ext.onReady(function() {
-            LogRequest.config = ' . json_encode($this->logrequest->options, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . ';
+            LogRequest.config = ' . json_encode($this->logrequest->getManagerOptions(), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . ';
             MODx.load({
                 xtype: "logrequest-grid-logrequest-' . $type . '",
                 renderTo: "logrequest-grid-logrequest-' . $type . '",
