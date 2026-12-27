@@ -11,6 +11,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Don't expose server paths in the manager page options
 
+### Fixed
+
+- Fix a stored XSS vulnerability in the rank widget on MODX 2
+- Fix the paging of the rank widget
+- Fix double escaped values in the log widget on MODX 3
+- Fix the aborting build script
+
 ## [1.1.2] - 2022-01-11
 
 ### Fixed

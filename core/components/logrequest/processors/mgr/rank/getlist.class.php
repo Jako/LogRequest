@@ -27,7 +27,7 @@ class LogrequestRankGetProcessor extends ObjectGetListProcessor
             $cq = new xPDOCriteria($this->modx, "SELECT COUNT(*) FROM ({$c->toSQL(false)}) cq", $c->bindings, $c->cacheFlag);
             $total = ($cq->stmt && $cq->stmt->execute()) ? intval($cq->stmt->fetchColumn()) : 0;
 
-            $c->limit($this->getProperty('limit', 10), $this->getProperty('offset', 0));
+            $c->limit($this->getProperty('limit', 10), $this->getProperty('start', 0));
             if ($c->prepare()) {
                 $list = [];
                 if ($c->stmt->execute()) {
@@ -42,13 +42,6 @@ class LogrequestRankGetProcessor extends ObjectGetListProcessor
             }
         }
         return $this->failure('Could not retrieve data');
-    }
-
-    public function prepareRow(xPDOObject $object)
-    {
-        $ta = $object->toArray();
-        $ta['value'] = htmlspecialchars($ta['value']);
-        return $ta;
     }
 }
 

@@ -13,6 +13,7 @@ LogRequest.grid.LogrequestLog = function (config) {
         columns: [{
             header: _('logrequest.widget.value'),
             dataIndex: 'value',
+            renderer: Ext.util.Format.htmlEncode,
             width: 250
         }, {
             header: _('logrequest.widget.date'),

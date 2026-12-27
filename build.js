@@ -150,7 +150,7 @@ async function taskBump() {
         'source/js/mgr/widgets/log.grid.js',
         'source/js/mgr/widgets/rank.grid.js',
     ];
-    for (const file of optionFiles) {
+    for (const file of widgetFiles) {
         await replaceInFile(file, [{
             search: apiRegex,
             replace: apiReplace
