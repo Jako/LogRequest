@@ -41,6 +41,11 @@
         "value": "0"
       },
       {
+        "key": "request_keys",
+        "area": "site",
+        "value": ""
+      },
+      {
         "key": "trigger",
         "area": "site",
         "value": ""

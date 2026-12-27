@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [1.1.3] - TBA
 
+### Added
+
+- Add the system setting `logrequest.request_keys` to restrict the logged request parameters
+
 ### Changed
 
 - Don't expose server paths in the manager page options
@@ -17,6 +21,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fix the paging of the rank widget
 - Fix double escaped values in the log widget on MODX 3
 - Fix the aborting build script
+- Don't log array parameters and truncate values to 100 characters
+- Trim the request trigger keys and log the value 0
+- Replace the deprecated strftime function
+- Correct the description of the debug setting and the cleanup log message
 
 ## [1.1.2] - 2022-01-11
 

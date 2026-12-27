@@ -18,7 +18,7 @@ class LogrequestLogGetProcessor extends ObjectGetListProcessor
     public function prepareRow(xPDOObject $object)
     {
         $ta = $object->toArray();
-        $ta['loggedon'] = !empty($ta['loggedon']) ? strftime('%Y-%m-%d %H:%M:%S', $ta['loggedon']) : '';
+        $ta['loggedon'] = !empty($ta['loggedon']) ? date('Y-m-d H:i:s', $ta['loggedon']) : '';
         return $ta;
     }
 }

@@ -131,7 +131,7 @@ switch ($options[xPDOTransport::PACKAGE_ACTION]) {
                     'components/logrequest/model/logrequest/events',
                 ]
             ];
-            cleanupFolders($modx, $corePath, $assetsPath, $cleanup, 'Glossary', '2.5.0');
+            cleanupFolders($modx, $corePath, $assetsPath, $cleanup, 'LogRequest', '1.1.0');
         }
         $success = true;
         break;
